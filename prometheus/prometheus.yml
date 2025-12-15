@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+# Load alert rules
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+# Scrape configurations
+scrape_configs:
+  - job_name: "hadoop_exporter"
+    static_configs:
+      - targets: ["host.docker.internal:9100"]
+
+  - job_name: "fake-streaming"
+    static_configs:
+      - targets: ["fake-streaming:9200"]

@@ -1,0 +1,66 @@
+groups:
+  - name: fake-streaming-alerts
+    rules:
+      - alert: KafkaConsumerLagHigh
+        expr: kafka_consumer_lag > 5000
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Kafka consumer lag is high"
+          description: "Lag is {{ $value }} messages (threshold 5000). Indicates downstream processing is behind."
+
+      - alert: KafkaConsumerLagCritical
+        expr: kafka_consumer_lag > 12000
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kafka consumer lag is critical"
+          description: "Lag is {{ $value }} messages (threshold 12000). Risk of SLA breach / delayed analytics."
+
+      - alert: SparkProcessingTimeTooHigh
+        expr: spark_processing_time_ms > 1500
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spark processing time is too high"
+          description: "Processing time is {{ $value }} ms (threshold 1500). Spark may fall behind trigger interval."
+
+      - alert: SparkThroughputLow
+        expr: spark_throughput_records_per_sec < 400
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spark throughput is low"
+          description: "Throughput is {{ $value }} records/sec (threshold 400). Pipeline capacity degraded."
+
+      - alert: SparkHighCPU
+        expr: spark_executor_cpu_percent > 90
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spark executor CPU is high"
+          description: "CPU is {{ $value }}%. Potential saturation / insufficient parallelism."
+
+      - alert: SparkHighMemory
+        expr: spark_executor_memory_percent > 90
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Spark executor memory is high"
+          description: "Memory is {{ $value }}%. Risk of GC pressure / OOM."
+
+      # Correlation alert: lag + high processing time = pipeline bottleneck
+      - alert: PipelineBottleneckDetected
+        expr: (kafka_consumer_lag > 5000) and (spark_processing_time_ms > 1500)
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Pipeline bottleneck detected (lag + processing time)"
+          description: "Lag and processing time are both elevated. Downstream processing is the likely root cause."

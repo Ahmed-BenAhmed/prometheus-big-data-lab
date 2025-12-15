@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# Docker
+.env
+
+# Prometheus & Grafana data
+prometheus-data/
+grafana-storage/
+
+# Hadoop data
+namenode-data/
+datanode1-data/
+datanode2-data/
+datanode3-data/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
