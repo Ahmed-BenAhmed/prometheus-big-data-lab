@@ -2,7 +2,7 @@
 
 A comprehensive, reproducible lab demonstrating **observability in Big Data ecosystems** using Prometheus, Grafana, Hadoop, and simulated streaming pipelines (Kafka + Spark).
 
-## 🎯 Objective
+## Objective
 
 This lab demonstrates how Prometheus is used to observe, diagnose, and explain performance problems in distributed data systems. Students will:
 
@@ -15,7 +15,7 @@ This lab demonstrates how Prometheus is used to observe, diagnose, and explain p
 
 ---
 
-## 🧠 What You Will Learn
+##  What You Will Learn
 
 ### Big Data Systems Behavior
 * How distributed storage (HDFS) and resource management (YARN) work
